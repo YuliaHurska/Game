@@ -23,7 +23,7 @@ main {
   grid-template-columns: repeat(8, var(--cell-size));
   grid-template-rows: repeat(11, var(--cell-size));
 
-  background: url("images/field_cave.jpeg") center / cover no-repeat;
+  background: url("Images/field_cave.jpeg") center / cover no-repeat;
   border: 3px solid #555;
   overflow: hidden;
 }
