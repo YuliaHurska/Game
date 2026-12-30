@@ -125,7 +125,7 @@ const startButton = createElement(startScreen, "button", "", "Start");
 const spiderAnimation = createElement(main, "div", "spider_animation");
 createElement(spiderAnimation, "div", "spider_web");
 const spiderImage = createElement(spiderAnimation, "img", "spider_waiting");
-spiderImage.src = "images/spider.png";
+spiderImage.src = "Images/spider.png";
 
 // End screen
 const endScreen = createElement(main, "div", "end_screen");
@@ -191,7 +191,7 @@ class GameObject {
 
 class Ship extends GameObject {
   constructor(field, x, y) {
-    super(field, x, y, "play_ship", "images/spider.png");
+    super(field, x, y, "play_ship", "Images/spider.png");
     this.isDead = false;
     this.animationTimeout = null;
   }
@@ -217,30 +217,30 @@ class Ship extends GameObject {
 
     this.animationTimeout = setTimeout(() => {
       if (!this.isDead) {
-        this.element.src = "images/spider.png";
+        this.element.src = "Images/spider.png";
       }
     }, time);
   }
 
   shoot() {
-    this.animate("images/spider_attaks.png", SHOOT_ANIMATION_TIME);
+    this.animate("Images/spider_attaks.png", SHOOT_ANIMATION_TIME);
     return new Bullet(divField, this.x, this.y - 1);
   }
 
   catchEnemy() {
-    this.animate("images/spider_eat.png", CATCH_ANIMATION_TIME);
+    this.animate("Images/spider_eat.png", CATCH_ANIMATION_TIME);
   }
 
   die() {
     this.isDead = true;
     clearTimeout(this.animationTimeout);
-    this.element.src = "images/spider_dead.png";
+    this.element.src = "Images/spider_dead.png";
   }
 }
 
 class Bullet extends GameObject {
   constructor(field, x, y) {
-    super(field, x, y, "play_bullet", "images/bullet.png");
+    super(field, x, y, "play_bullet", "Images/bullet.png");
     this.isUsed = false;
   }
 
@@ -260,7 +260,7 @@ class Bullet extends GameObject {
 }
 
 class Enemy extends GameObject {
-  constructor(field, x, y, className = "play_enemy", image = "images/fly.png") {
+  constructor(field, x, y, className = "play_enemy", image = "Images/fly.png") {
     super(field, x, y, className, image);
     this.health = 1;
     this.isDead = false;
@@ -284,7 +284,7 @@ class Enemy extends GameObject {
 
 class Boss extends Enemy {
   constructor(field, x, y) {
-    super(field, x, y, "play_boss", "images/boss_fly.png");
+    super(field, x, y, "play_boss", "Images/boss_fly.png");
     this.health = BOSS_HEALTH;
   }
 
@@ -292,7 +292,7 @@ class Boss extends Enemy {
     super.takeDamage();
 
     if (!this.isDead) {
-      this.element.src = "images/boss_fly_damaged.png";
+      this.element.src = "Images/boss_fly_damaged.png";
     }
   }
 }
