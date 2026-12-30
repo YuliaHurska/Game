@@ -1,1 +1,262 @@
+:root {
+  /* Клітинка не більша за 80px і така, щоб усе поле вмістилося на екрані */
+  --cell-size: min(80px, calc((100vw - 10px) / 8), calc((100vh - 10px) / 11));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #12121c;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  position: relative;
+}
+
+/* Game field */
+
+.play_field {
+  display: grid;
+  grid-template-columns: repeat(8, var(--cell-size));
+  grid-template-rows: repeat(11, var(--cell-size));
+
+  background: url("images/field_cave.jpeg") center / cover no-repeat;
+  border: 3px solid #555;
+  overflow: hidden;
+}
+
+/* Game characters */
+
+.play_ship,
+.play_enemy,
+.play_boss,
+.play_bullet {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* Decorative spider */
+
+.spider_animation {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 60px;
+  height: 400px;
+}
+
+.spider_web {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background-color: white;
+  transform: translateX(-50%);
+  animation: webDrop 6s ease-in-out infinite;
+}
+
+.spider_waiting {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 55px;
+  transform: translateX(-50%);
+  animation: spiderDrop 6s ease-in-out infinite;
+}
+
+@keyframes spiderDrop {
+  0%, 100% {
+    top: 0;
+  }
+  50% {
+    top: 400px;
+  }
+}
+
+@keyframes webDrop {
+  0%, 100% {
+    height: 0;
+  }
+  50% {
+    height: 400px;
+  }
+}
+
+/* Screens */
+
+.start_screen,
+.end_screen,
+.pause_screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+
+  width: 350px;
+  max-width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+
+  background: rgba(18, 18, 28, 0.95);
+  border: 2px solid #777;
+  border-radius: 15px;
+
+  color: white;
+  text-align: center;
+}
+
+.start_screen h1,
+.end_screen h1,
+.pause_screen h1 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 32px;
+  color: #00d9ff;
+}
+
+.start_screen h3 {
+  color: #057285;
+}
+
+.game_description {
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cfd8dc;
+}
+
+.start_screen label {
+  display: block;
+  margin: 15px 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.start_screen input {
+  margin-right: 10px;
+  accent-color: #00d9ff;
+}
+
+/* Buttons */
+
+.start_screen button,
+.end_screen button,
+.pause_screen button {
+  margin: 10px 5px 0;
+  padding: 12px 25px;
+
+  border: none;
+  border-radius: 8px;
+  background: #00a8cc;
+  color: white;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.start_screen button:hover,
+.end_screen button:hover,
+.pause_screen button:hover {
+  background: #00d9ff;
+  transform: scale(1.05);
+}
+
+.pause_screen .new_game_button {
+  background: #c83db5;
+}
+
+.pause_screen .new_game_button:hover {
+  background: #ea7de8;
+}
+
+/* HUD */
+
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hud[hidden] {
+  display: none;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+  justify-self: start;
+}
+
+/* Спільний вигляд лічильників */
+.fly_counter,
+.score_counter,
+.speed_counter {
+  padding: 5px 14px;
+  background: rgba(18, 18, 28, 0.85);
+  border: 1px solid;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 20px;
+  text-shadow: 0 0 8px rgba(0, 217, 255, 0.4);
+}
+
+.fly_counter {
+  border-color: #777;
+  color: white;
+}
+
+.score_counter {
+  border-color: #00d9ff;
+  color: #00d9ff;
+}
+
+.speed_counter {
+  justify-self: end;
+  border-color: #a78bfa;
+  color: #c4b5fd;
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
+}
+
+.pause_button {
+  margin: 0;
+  padding: 5px 18px;
+
+  border: none;
+  border-radius: 10px;
+  background: #00a8cc;
+  color: white;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 20px;
+
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.pause_button:hover {
+  background: #00d9ff;
+}
 
