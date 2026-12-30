@@ -16,9 +16,9 @@ const BOSS_WAVE_SPEED_LEVEL = 5;
 
 const BOSS_COUNT = 5;
 const BOSS_HEALTH = 2;
-const BOSS_POINTS = 300;
+const BOSS_POINTS = 500;
 const BOSS_START_INTERVAL = 400;
-const BOSS_SPEED_UP = 100;
+const BOSS_SPEED_UP = 60;
 const MIN_BOSS_INTERVAL = 100;
 
 const SPEED_INTERVALS = {
